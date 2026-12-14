@@ -2,12 +2,13 @@
 
 $ErrorActionPreference = "Stop"
 $rootPath = [System.IO.Path]::GetFullPath($PSScriptRoot)
-$dataPath = Join-Path $rootPath "data"
+$dataPath = if ($env:DATA_PATH) { [System.IO.Path]::GetFullPath($env:DATA_PATH) } else { Join-Path $rootPath "data" }
 $usersPath = Join-Path $dataPath "users.json"
 $courseVideosPath = Join-Path $dataPath "course-videos.json"
 $sessionsPath = Join-Path $dataPath "sessions.json"
+$videoStoragePath = Join-Path $dataPath "Videos"
 $adminSecretPath = Join-Path $rootPath ".admin-password"
-$listenPrefix = if ($env:LISTEN_PREFIX) { $env:LISTEN_PREFIX } else { "http://127.0.0.1:8080/" }
+$listenPrefix = if ($env:LISTEN_PREFIX) { $env:LISTEN_PREFIX } elseif ($env:PORT) { "http://+:$($env:PORT)/" } else { "http://127.0.0.1:8080/" }
 $adminUsername = if ($env:ADMIN_USERNAME) { $env:ADMIN_USERNAME } else { "Ahasan" }
 $adminPassword = $env:ADMIN_PASSWORD
 $cookieSecure = $env:COOKIE_SECURE -eq "true"
@@ -30,7 +31,15 @@ if (-not (Test-Path -LiteralPath $usersPath)) {
     [System.IO.File]::WriteAllText($usersPath, "[]", [System.Text.Encoding]::UTF8)
 }
 if (-not (Test-Path -LiteralPath $courseVideosPath)) {
-    [System.IO.File]::WriteAllText($courseVideosPath, "{}", [System.Text.Encoding]::UTF8)
+    $defaultCourseVideosPath = Join-Path $rootPath "default-data/course-videos.json"
+    if (-not (Test-Path -LiteralPath $defaultCourseVideosPath)) {
+        $defaultCourseVideosPath = Join-Path $rootPath "data/course-videos.json"
+    }
+    if ($courseVideosPath -ne $defaultCourseVideosPath -and (Test-Path -LiteralPath $defaultCourseVideosPath)) {
+        Copy-Item -LiteralPath $defaultCourseVideosPath -Destination $courseVideosPath
+    } else {
+        [System.IO.File]::WriteAllText($courseVideosPath, "{}", [System.Text.Encoding]::UTF8)
+    }
 }
 if (-not (Test-Path -LiteralPath $sessionsPath)) {
     [System.IO.File]::WriteAllText($sessionsPath, "{}", [System.Text.Encoding]::UTF8)
@@ -623,7 +632,7 @@ function Handle-Api($request, $response) {
         if ($extension -notin @(".mp4", ".webm", ".ogv", ".mov")) {
             Send-Json $response 400 @{ error = "MP4, WebM, OGV অথবা MOV video দিন।" }; return
         }
-        $videoDirectory = Join-Path (Join-Path $rootPath "Videos") $courseId
+        $videoDirectory = Join-Path $videoStoragePath $courseId
         New-Item -ItemType Directory -Path $videoDirectory -Force | Out-Null
         $fileName = "lesson-{0:D2}{1}" -f $lessonNumber, $extension
         $videoPath = Join-Path $videoDirectory $fileName
@@ -752,6 +761,10 @@ function Handle-Api($request, $response) {
 
 function Handle-Static($request, $response) {
     $urlPath = [System.Uri]::UnescapeDataString($request.Url.AbsolutePath)
+    if ($urlPath -eq "/healthz") {
+        Send-Empty $response 200
+        return
+    }
     if ($urlPath -eq "/") {
         $response.StatusCode = 302
         $response.RedirectLocation = "/HTML/index.html"
@@ -794,8 +807,17 @@ function Handle-Static($request, $response) {
     }
     $relative = $urlPath.TrimStart("/").Replace("/", [System.IO.Path]::DirectorySeparatorChar)
     $filePath = [System.IO.Path]::GetFullPath((Join-Path $rootPath $relative))
-    if (-not $filePath.StartsWith($rootPath + [System.IO.Path]::DirectorySeparatorChar, [System.StringComparison]::OrdinalIgnoreCase) -or
-        -not (Test-Path -LiteralPath $filePath -PathType Leaf)) {
+    if ($urlPath.StartsWith("/Videos/", [System.StringComparison]::OrdinalIgnoreCase)) {
+        $videoRelative = $urlPath.Substring("/Videos/".Length).Replace("/", [System.IO.Path]::DirectorySeparatorChar)
+        $storedVideoPath = [System.IO.Path]::GetFullPath((Join-Path $videoStoragePath $videoRelative))
+        if ($storedVideoPath.StartsWith($videoStoragePath + [System.IO.Path]::DirectorySeparatorChar, [System.StringComparison]::OrdinalIgnoreCase) -and
+            (Test-Path -LiteralPath $storedVideoPath -PathType Leaf)) {
+            $filePath = $storedVideoPath
+        }
+    }
+    $isInSiteRoot = $filePath.StartsWith($rootPath + [System.IO.Path]::DirectorySeparatorChar, [System.StringComparison]::OrdinalIgnoreCase)
+    $isInVideoStorage = $filePath.StartsWith($videoStoragePath + [System.IO.Path]::DirectorySeparatorChar, [System.StringComparison]::OrdinalIgnoreCase)
+    if ((-not $isInSiteRoot -and -not $isInVideoStorage) -or -not (Test-Path -LiteralPath $filePath -PathType Leaf)) {
         Send-Json $response 404 @{ error = "পৃষ্ঠা পাওয়া যায়নি।" }; return
     }
     $mime = @{

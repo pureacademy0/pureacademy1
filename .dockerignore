@@ -1,0 +1,6 @@
+.git
+.env
+.admin-password
+data/users.json
+data/sessions.json
+data/Videos/
