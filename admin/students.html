@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PURE ACADEMY student accounts">
+    <title>শিক্ষার্থী | PURE ACADEMY Admin</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body data-admin-page="students">
+    <main id="login-view" class="login-view">
+        <section class="login-card" aria-labelledby="login-title">
+            <a class="brand" href="../HTML/index.html" aria-label="PURE ACADEMY home"><span class="brand-mark">P</span><span><strong>PURE</strong><small>ACADEMY</small></span></a>
+            <p class="eyebrow">SECURE ADMINISTRATION</p>
+            <h1 id="login-title">অ্যাডমিন লগইন</h1>
+            <p class="login-copy">শিক্ষার্থী তালিকা দেখতে অ্যাডমিন অ্যাকাউন্ট দিয়ে প্রবেশ করুন।</p>
+            <form id="admin-login-form">
+                <label for="admin-username">ইউজারনেম</label>
+                <input id="admin-username" name="username" type="text" value="Ahasan" autocomplete="username" required>
+                <label for="admin-password">পাসওয়ার্ড</label>
+                <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+                <p id="login-message" class="message" role="alert" hidden></p>
+                <button class="primary-button login-submit" type="submit">নিরাপদে লগইন করুন <span aria-hidden="true">→</span></button>
+            </form>
+            <a class="back-link" href="../HTML/index.html">← ওয়েবসাইটে ফিরে যান</a>
+            <p class="security-note"><span aria-hidden="true">●</span> সুরক্ষিত অ্যাডমিন সেশন</p>
+        </section>
+    </main>
+
+    <div id="dashboard-view" class="dashboard" hidden>
+        <aside class="sidebar">
+            <a class="brand sidebar-brand" href="../HTML/index.html" aria-label="PURE ACADEMY home"><span class="brand-mark">P</span><span><strong>PURE</strong><small>ACADEMY</small></span></a>
+            <p class="sidebar-label">WORKSPACE</p>
+            <a class="sidebar-link" href="admin.html"><span class="nav-icon">▦</span> ড্যাশবোর্ড</a>
+            <a class="sidebar-link active" href="students.html"><span class="nav-icon">♙</span> শিক্ষার্থী</a>
+            <a class="sidebar-link" href="payments.html"><span class="nav-icon">৳</span> পেমেন্ট যাচাই</a>
+            <a class="sidebar-link" href="courses.html"><span class="nav-icon">▶</span> Course Videos</a>
+            <div class="sidebar-bottom">
+                <div class="admin-profile"><span class="admin-avatar">A</span><span><strong>Admin</strong><small>Administrator</small></span></div>
+                <button id="admin-logout" class="logout-button" type="button"><span aria-hidden="true">↪</span> লগআউট</button>
+            </div>
+        </aside>
+
+        <section class="main-content">
+            <header class="topbar">
+                <div><p class="eyebrow">PURE ACADEMY / ADMIN</p><h1>শিক্ষার্থী তালিকা</h1></div>
+                <div class="topbar-actions"><span class="secure-badge"><span></span> নিরাপদ সেশন</span><button id="refresh-data" class="icon-button" type="button" aria-label="Refresh students" title="তথ্য রিফ্রেশ করুন">↻</button></div>
+            </header>
+            <div class="welcome-row">
+                <div><h2>শিক্ষার্থী অ্যাকাউন্ট</h2><p>রেজিস্ট্রেশন তথ্য, live status ও account controls</p></div>
+                <div class="updated-label"><span class="live-pulse"></span> <span id="last-updated">তথ্য লোড হচ্ছে...</span></div>
+            </div>
+            <p id="dashboard-message" class="message dashboard-message" role="status" hidden></p>
+            <section class="users-panel" aria-labelledby="users-title">
+                <div class="panel-heading">
+                    <div><h2 id="users-title">সব শিক্ষার্থী</h2><p>শিক্ষার্থীর বিস্তারিত দেখতে “বিস্তারিত” চাপুন</p></div>
+                    <div class="table-actions">
+                        <label class="search-box"><span aria-hidden="true">⌕</span><input id="user-search" type="search" placeholder="নাম, ফোন বা ইমেইল খুঁজুন" autocomplete="off"></label>
+                        <select id="status-filter" aria-label="অ্যাকাউন্টের অবস্থা">
+                            <option value="all">সব অ্যাকাউন্ট</option>
+                            <option value="online">অনলাইনে</option>
+                            <option value="active">সক্রিয়</option>
+                            <option value="suspended">স্থগিত</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>শিক্ষার্থী</th><th>মোবাইল / ইমেইল</th><th>রেজিস্ট্রেশন</th><th>সর্বশেষ লগইন</th><th>লাইভ অবস্থা</th><th>অ্যাকাউন্ট</th><th></th></tr></thead>
+                        <tbody id="users-table-body"></tbody>
+                    </table>
+                    <div id="empty-state" class="empty-state" hidden><span>♙</span><strong>কোনো শিক্ষার্থী পাওয়া যায়নি</strong><p>অনুসন্ধান বা ফিল্টার পরিবর্তন করে দেখুন।</p></div>
+                </div>
+            </section>
+            <footer class="dashboard-footer">PURE ACADEMY <span>•</span> কেবল অনুমোদিত অ্যাডমিনের জন্য</footer>
+        </section>
+    </div>
+
+    <div id="user-modal" class="modal-backdrop" hidden>
+        <section class="user-modal" role="dialog" aria-modal="true" aria-labelledby="modal-user-name">
+            <div class="modal-heading"><div><p class="eyebrow">STUDENT PROFILE</p><h2 id="modal-user-name">শিক্ষার্থীর তথ্য</h2></div><button id="close-modal" class="icon-button close-button" type="button" aria-label="বন্ধ করুন">×</button></div>
+            <div id="modal-user-details" class="detail-grid"></div>
+            <div class="modal-actions"><span id="modal-user-status" class="status-badge"></span><button id="toggle-user-status" class="primary-button" type="button"></button></div>
+        </section>
+    </div>
+    <script src="admin.js"></script>
+</body>
+</html>

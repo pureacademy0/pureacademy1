@@ -1,0 +1,192 @@
+.seminars-content {
+    background: #ffffff;
+}
+
+.seminar-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.seminar-card {
+    min-width: 0;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(150px, 0.78fr) minmax(0, 1fr);
+    border: 1px solid #e8eaee;
+    border-radius: 15px;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(16, 24, 40, 0.08);
+    transition: transform 500ms ease, box-shadow 500ms ease, border-color 500ms ease;
+}
+
+.seminar-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(217, 36, 45, 0.38);
+    box-shadow: 0 12px 24px rgba(16, 24, 40, 0.13);
+}
+
+.seminar-art {
+    min-height: 200px;
+    padding: 18px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    color: #ffffff;
+}
+
+.seminar-art span {
+    margin-bottom: 10px;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+}
+
+.seminar-art strong {
+    font-size: clamp(20px, 2.5vw, 30px);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1;
+}
+
+.seminar-art--marketing {
+    background: linear-gradient(135deg, #111b35, #1676b7 58%, #eb3644);
+}
+
+.seminar-art--web {
+    background: linear-gradient(135deg, #080a10, #202b42 62%, #b51e2b);
+}
+
+.seminar-art--design {
+    background: linear-gradient(135deg, #42156d, #e23460 58%, #f5a733);
+}
+
+.seminar-art--bundle {
+    background: linear-gradient(135deg, #141a42, #c42a55 58%, #f28a36);
+}
+
+.seminar-art--automation {
+    background: linear-gradient(135deg, #102d35, #087f8c 56%, #4fb788);
+}
+
+.seminar-art--career {
+    background: linear-gradient(135deg, #153344, #2565a4 55%, #8d5ac7);
+}
+
+.seminar-card__body {
+    padding: 17px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.seminar-status {
+    padding: 4px 7px;
+    border-radius: 999px;
+    background: #fff0f1;
+    color: #d3212c;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+}
+
+.seminar-card__body h2 {
+    margin: 9px 0 8px;
+    color: #172033;
+    font-size: 16px;
+    line-height: 1.35;
+}
+
+.seminar-card__body p {
+    margin: 0 0 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: #667182;
+    font-size: 11px;
+}
+
+.seminar-card__body p span {
+    color: #9aa2ad;
+}
+
+.seminar-card__body .page-button {
+    min-height: 35px;
+    margin-top: auto;
+    padding-inline: 11px;
+    font-size: 11px;
+}
+
+.seminar-benefits {
+    padding-top: 50px;
+}
+
+.seminar-benefits .page-section-title {
+    margin-bottom: 20px;
+}
+
+.seminar-benefits__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.seminar-benefits__grid article {
+    padding: 22px 18px;
+    border-radius: 15px;
+    background: #f8f9fb;
+    text-align: center;
+    transition: transform 500ms ease, box-shadow 500ms ease;
+}
+
+.seminar-benefits__grid article:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(16, 24, 40, 0.1);
+}
+
+.seminar-benefits__grid article > span {
+    color: #d3212c;
+    font-size: 22px;
+}
+
+.seminar-benefits__grid h3 {
+    margin: 10px 0 6px;
+    color: #172033;
+    font-size: 14px;
+}
+
+.seminar-benefits__grid p {
+    margin: 0;
+    color: #778191;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+@media (max-width: 850px) {
+    .seminar-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .seminar-card {
+        grid-template-columns: 1fr;
+    }
+
+    .seminar-art {
+        min-height: 160px;
+    }
+
+    .seminar-benefits__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .seminar-card,
+    .seminar-benefits__grid article {
+        transition-duration: 0.01ms;
+    }
+}

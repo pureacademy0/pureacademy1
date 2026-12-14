@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PURE ACADEMY-তে নতুন অ্যাকাউন্ট তৈরি করুন।">
+    <title>রেজিস্ট্রেশন - PURE ACADEMY</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="../CSS/auth.css">
+</head>
+<body>
+    <main class="auth-main register-main">
+        <section class="auth-shell register-shell" aria-labelledby="register-title">
+            <aside class="auth-brand">
+                <a class="auth-brand__logo" href="index.html" aria-label="PURE ACADEMY homepage">
+                    <span class="logo-mark" aria-hidden="true"></span>
+                    <span class="logo-text"><span class="logo-name"><strong>PURE</strong></span><span class="logo-subtitle">ACADEMY</span></span>
+                </a>
+                <div>
+                    <p class="auth-brand__kicker">JOIN PURE ACADEMY</p>
+                    <h2>নতুন দক্ষতা শিখে<br>ভবিষ্যৎ গড়ুন</h2>
+                </div>
+                <a class="auth-brand__back" href="index.html">← হোমপেজে ফিরুন</a>
+            </aside>
+            <div class="auth-card register-card">
+                <div class="auth-heading">
+                    <h1 id="register-title">রেজিস্ট্রেশন ফর্ম</h1>
+                </div>
+                <form class="auth-form" method="post">
+                    <div class="form-grid">
+                    <div class="form-field form-field-wide">
+                        <label for="register-phone">আপনার মোবাইল <span class="required-mark">*</span></label>
+                        <input id="register-phone" name="phone" type="tel" placeholder="017XXXXXXXX" autocomplete="tel" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="register-name">আপনার নাম <span class="required-mark">*</span></label>
+                        <input id="register-name" name="name" type="text" placeholder="নাম লিখুন" autocomplete="name" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="register-email">ইমেইল এড্রেস <span class="required-mark">*</span></label>
+                        <input id="register-email" name="email" type="email" placeholder="example@gmail.com" autocomplete="email" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="father-name">পিতার নাম</label>
+                        <input id="father-name" name="father_name" type="text" placeholder="পিতার নাম লিখুন">
+                    </div>
+                    <div class="form-field">
+                        <label for="father-phone">পিতার যোগাযোগ নম্বর</label>
+                        <input id="father-phone" name="father_phone" type="tel" placeholder="পিতার যোগাযোগ নম্বর লিখুন">
+                    </div>
+                    <div class="form-field">
+                        <label for="guardian-name">অভিভাবকের নাম</label>
+                        <input id="guardian-name" name="guardian_name" type="text" placeholder="অভিভাবকের নাম লিখুন">
+                    </div>
+                    <div class="form-field">
+                        <label for="guardian-phone">অভিভাবকের মোবাইল</label>
+                        <input id="guardian-phone" name="guardian_phone" type="tel" placeholder="অভিভাবকের মোবাইল লিখুন">
+                    </div>
+                    <div class="form-field form-field-wide">
+                        <label for="register-address">ঠিকানা</label>
+                        <textarea id="register-address" name="address" placeholder="ঠিকানা লিখুন"></textarea>
+                    </div>
+                    <div class="form-field">
+                        <label for="employee-id">এমপ্লয়ি আইডি <span class="required-mark">*</span></label>
+                        <input id="employee-id" name="employee_id" type="text" placeholder="এমপ্লয়ি আইডি" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="nid-number">এনআইডি নম্বর <span class="required-mark">*</span></label>
+                        <input id="nid-number" name="nid_number" type="text" inputmode="numeric" placeholder="এনআইডি নম্বর" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="register-password">পাসওয়ার্ড দিন <span class="required-mark">*</span></label>
+                        <input id="register-password" name="password" type="password" placeholder="পাসওয়ার্ড দিন" autocomplete="new-password" minlength="8" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="confirm-password">পাসওয়ার্ড নিশ্চিত করুন <span class="required-mark">*</span></label>
+                        <input id="confirm-password" name="password_confirmation" type="password" placeholder="পাসওয়ার্ড নিশ্চিত করুন" autocomplete="new-password" minlength="8" required>
+                    </div>
+                    </div>
+                    <button class="auth-submit" type="submit">রেজিস্ট্রেশন</button>
+                    <p class="auth-switch">আগে থেকেই অ্যাকাউন্ট আছে? <a href="login.html">লগইন করুন</a></p>
+                </form>
+            </div>
+        </section>
+    </main>
+    <script src="../JS/auth.js"></script>
+</body>
+</html>

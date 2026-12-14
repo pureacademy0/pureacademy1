@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - PURE ACADEMY</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="../CSS/auth.css">
+    <link rel="stylesheet" href="../CSS/dashboard.css">
+</head>
+<body class="dashboard-page">
+    <div class="utility-bar">
+        <div class="utility-container">
+            <div class="contact-links">
+                <a class="utility-link" href="tel:01406366264">☎ 01406366264</a>
+                <a class="utility-link" href="mailto:pureacademy0@gmail.com">✉ pureacademy0@gmail.com</a>
+            </div>
+            <div class="utility-actions">
+                <div class="social-links" aria-label="Social media">
+                    <a class="social-link" href="https://www.facebook.com/" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.3H16l.4-2.9h-2.9V9c0-.8.2-1.4 1.5-1.4h1.6V5.1c-.3 0-1.3-.1-2.5-.1-2.7 0-4.4 1.6-4.4 4.5v1.3H7v2.9h2.7V21z"/></svg></a>
+                    <a class="social-link" href="https://www.youtube.com/" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.2" y="5.2" width="19.6" height="13.6" rx="4.2" class="icon-outline"/><path fill="currentColor" d="m10 9 5 3-5 3z"/></svg></a>
+                    <a class="social-link" href="https://www.linkedin.com/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.2 8.5a2.1 2.1 0 1 0 0-4.2 2.1 2.1 0 0 0 0 4.2ZM2.3 10h3.8v11H2.3zm6.2 0h3.7v1.5h.1a4.1 4.1 0 0 1 3.7-2c4 0 4.7 2.6 4.7 6V21h-3.8v-4.9c0-1.2 0-2.8-1.8-2.8s-2.1 1.3-2.1 2.7V21H8.5z"/></svg></a>
+                    <a class="social-link" href="https://www.instagram.com/" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" class="icon-outline"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+                </div>
+                <div class="account-links"></div>
+            </div>
+        </div>
+    </div>
+    <header class="navigation">
+        <div class="nav-container">
+            <a class="logo" href="index.html" aria-label="PURE ACADEMY homepage">
+                <span class="logo-mark" aria-hidden="true"></span>
+                <span class="logo-text"><span class="logo-name"><strong>PURE</strong></span><span class="logo-subtitle">ACADEMY</span></span>
+            </a>
+            <nav aria-label="Primary navigation">
+                <ul class="nav-links">
+                    <li><a class="link" href="index.html">Home</a></li>
+                    <li><a class="link" href="courses.html">Courses</a></li>
+                    <li><a class="link" href="mentors.html">Mentors</a></li>
+                    <li><a class="link" href="success-stories.html">Success Stories</a></li>
+                    <li><a class="link" href="seminars.html">Seminars</a></li>
+                    <li><a class="link" href="about.html">About</a></li>
+                    <li><a class="link" href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main class="dashboard-main">
+        <div class="dashboard-shell">
+            <aside class="dashboard-sidebar">
+                <div class="dashboard-profile">
+                    <div id="dashboard-profile-initial" class="dashboard-avatar">S</div>
+                    <img id="dashboard-profile-image" class="dashboard-avatar-image" alt="Profile" hidden>
+                    <h1 id="dashboard-name">Student</h1>
+                    <p>PURE ACADEMY Student</p>
+                </div>
+                <nav class="dashboard-nav" aria-label="Student dashboard menu">
+                    <a class="dashboard-active" href="#profile">Profile</a>
+                    <a href="my-courses.html">My Courses</a>
+                    <button id="dashboard-logout" type="button">Log Out</button>
+                </nav>
+            </aside>
+            <div class="dashboard-content">
+                <section class="dashboard-panel" id="profile">
+                    <div class="dashboard-panel-heading">
+                        <h2>Student Information</h2>
+                        <button id="edit-student-info" class="dashboard-edit-button" type="button">Edit</button>
+                    </div>
+                    <div class="dashboard-info-grid">
+                        <div class="dashboard-info-item"><span>Student Name</span><strong data-user-field="name">Not provided</strong><input data-edit-field="name" type="text" hidden></div>
+                        <div class="dashboard-info-item"><span>Mobile</span><strong data-user-field="phone">Not provided</strong><input data-edit-field="phone" type="tel" hidden></div>
+                        <div class="dashboard-info-item"><span>Email</span><strong data-user-field="email">Not provided</strong><input data-edit-field="email" type="email" hidden></div>
+                        <div class="dashboard-info-item"><span>Father Name</span><strong data-user-field="fatherName">Not provided</strong><input data-edit-field="fatherName" type="text" hidden></div>
+                        <div class="dashboard-info-item"><span>Father Mobile</span><strong data-user-field="fatherPhone">Not provided</strong><input data-edit-field="fatherPhone" type="tel" hidden></div>
+                        <div class="dashboard-info-item"><span>Guardian Name</span><strong data-user-field="guardianName">Not provided</strong><input data-edit-field="guardianName" type="text" hidden></div>
+                        <div class="dashboard-info-item"><span>Guardian Mobile</span><strong data-user-field="guardianPhone">Not provided</strong><input data-edit-field="guardianPhone" type="tel" hidden></div>
+                        <div class="dashboard-info-item"><span>Employee ID</span><strong data-user-field="employeeId">Not provided</strong><input data-edit-field="employeeId" type="text" hidden></div>
+                        <div class="dashboard-info-item"><span>NID Number</span><strong data-user-field="nidNumber">Not provided</strong><input data-edit-field="nidNumber" type="text" hidden></div>
+                        <div class="dashboard-info-item"><span>Address</span><strong data-user-field="address">Not provided</strong><input data-edit-field="address" type="text" hidden></div>
+                    </div>
+                    <form class="student-info-edit-form" id="student-info-edit-form" hidden>
+                        <div class="form-field">
+                            <label for="edit-login-password">আপনার লগইন পাসওয়ার্ড</label>
+                            <input id="edit-login-password" name="login_password" type="password" minlength="8" required placeholder="Password দিন">
+                        </div>
+                        <div class="student-info-edit-actions">
+                            <button id="cancel-student-info" type="button">Cancel</button>
+                            <button class="auth-submit" type="submit">Submit</button>
+                        </div>
+                    </form>
+                </section>
+                <section class="dashboard-panel">
+                    <h2>Profile Picture</h2>
+                    <div class="profile-photo-actions">
+                        <label for="profile-image-input">Add / Change Picture</label>
+                        <input id="profile-image-input" type="file" accept="image/*" hidden>
+                        <button id="remove-profile-image" type="button">Remove Picture</button>
+                    </div>
+                </section>
+                <section class="dashboard-panel">
+                    <h2>Change Password</h2>
+                    <form class="dashboard-password-form" method="post">
+                        <div class="form-field">
+                            <label for="current-password">বর্তমান পাসওয়ার্ড</label>
+                            <input id="current-password" name="current_password" type="password" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="new-password">নতুন পাসওয়ার্ড</label>
+                            <input id="new-password" name="new_password" type="password" minlength="8" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="confirm-new-password">নতুন পাসওয়ার্ড নিশ্চিত করুন</label>
+                            <input id="confirm-new-password" name="confirm_password" type="password" minlength="8" required>
+                        </div>
+                        <button class="auth-submit" type="submit">Password Change করুন</button>
+                    </form>
+                </section>
+            </div>
+        </div>
+    </main>
+    <div class="profile-crop-modal" id="profile-crop-modal" role="dialog" aria-modal="true" aria-labelledby="profile-crop-title" hidden>
+        <div class="profile-crop-dialog">
+            <h2 id="profile-crop-title">Profile Picture Edit করুন</h2>
+            <div class="profile-crop-stage">
+                <canvas id="profile-crop-canvas" width="260" height="260"></canvas>
+            </div>
+            <label class="crop-zoom-label" for="profile-crop-zoom">Zoom
+                <input id="profile-crop-zoom" type="range" min="1" max="3" step="0.01" value="1">
+            </label>
+            <div class="profile-crop-actions">
+                <button id="profile-crop-cancel" type="button">Cancel</button>
+                <button id="profile-crop-confirm" type="button">Confirm Picture</button>
+            </div>
+        </div>
+    </div>
+    <script src="../JS/auth.js"></script>
+</body>
+</html>

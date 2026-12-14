@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PURE ACADEMY অ্যাকাউন্টে লগইন করুন।">
+    <title>লগইন - PURE ACADEMY</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="../CSS/auth.css">
+</head>
+<body>
+    <main class="auth-main">
+        <section class="auth-shell login-shell" aria-labelledby="login-title">
+            <aside class="auth-brand">
+                <a class="auth-brand__logo" href="index.html" aria-label="PURE ACADEMY homepage">
+                    <span class="logo-mark" aria-hidden="true"></span>
+                    <span class="logo-text"><span class="logo-name"><strong>PURE</strong></span><span class="logo-subtitle">ACADEMY</span></span>
+                </a>
+                <div>
+                    <p class="auth-brand__kicker">WELCOME BACK</p>
+                    <h2>আপনার শেখার<br>যাত্রা শুরু করুন</h2>
+                </div>
+                <a class="auth-brand__back" href="index.html">← হোমপেজে ফিরুন</a>
+            </aside>
+            <div class="auth-card login-card">
+                <div class="auth-heading">
+                    <h1 id="login-title">লগইন করুন</h1>
+                </div>
+                <form class="auth-form" method="post">
+                    <div class="form-field">
+                        <label for="login-phone">আপনার মোবাইল <span class="required-mark">*</span></label>
+                        <input id="login-phone" name="phone" type="tel" placeholder="018XXXXXXXX" autocomplete="username" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="login-password">পাসওয়ার্ড দিন <span class="required-mark">*</span></label>
+                        <input id="login-password" name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+                    </div>
+                    <button class="auth-submit" type="submit">লগইন</button>
+                    <p class="auth-help"><a href="contact.html">পাসওয়ার্ড ভুলে গেছেন?</a></p>
+                    <div class="auth-divider" aria-hidden="true"><span>অথবা</span></div>
+                    <p class="auth-switch">একটি অ্যাকাউন্ট নেই? <a href="register.html">রেজিস্ট্রেশন</a></p>
+                </form>
+            </div>
+        </section>
+    </main>
+    <script src="../JS/auth.js"></script>
+</body>
+</html>

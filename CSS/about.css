@@ -1,0 +1,123 @@
+.about-content {
+    background: #f8f9fb;
+}
+
+.about-pillars {
+    margin: 0 auto 44px;
+    padding: 22px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    border: 1px solid #e8eaee;
+    border-radius: 18px;
+    background: #ffffff;
+}
+
+.about-pillar {
+    padding: 12px 14px;
+    text-align: center;
+    transition: transform 500ms ease;
+}
+
+.about-pillar:hover {
+    transform: translateY(-4px);
+}
+
+.pillar-icon {
+    width: 42px;
+    height: 42px;
+    margin: 0 auto 12px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: #fff0f1;
+    color: #d8242e;
+    font-size: 21px;
+}
+
+.about-pillar h2 {
+    margin: 0 0 7px;
+    color: #172033;
+    font-size: 15px;
+}
+
+.about-pillar p {
+    max-width: 290px;
+    margin: 0 auto;
+    color: #788291;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.values-section {
+    padding-bottom: 4px;
+}
+
+.values-section .page-section-title {
+    margin-bottom: 24px;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.value-card {
+    min-height: 120px;
+    padding: 20px;
+    border-radius: 13px;
+    color: #ffffff;
+    transition: transform 500ms ease, box-shadow 500ms ease;
+}
+
+.value-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 22px rgba(16, 24, 40, 0.18);
+}
+
+.value-card h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+}
+
+.value-card p {
+    max-width: 520px;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.value-integrity {
+    background: #46556d;
+}
+
+.value-creativity {
+    background: #f04b12;
+}
+
+.value-responsibility {
+    background: #e87900;
+}
+
+.value-execution {
+    background: #424242;
+}
+
+@media (max-width: 700px) {
+    .about-pillars {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-pillar,
+    .value-card {
+        transition-duration: 0.01ms;
+    }
+}

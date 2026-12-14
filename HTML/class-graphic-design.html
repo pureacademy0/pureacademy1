@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graphic Design Class - PURE ACADEMY</title>
+    <link rel="stylesheet" href="../CSS/style.css"><link rel="stylesheet" href="../CSS/site-pages.css"><link rel="stylesheet" href="../CSS/class-graphic-design.css">
+</head>
+<body data-course-id="graphic-design">
+    <header class="navigation"><div class="nav-container"><a class="logo" href="index.html"><span class="logo-mark"></span><span class="logo-text"><span class="logo-name"><strong>PURE</strong></span><span class="logo-subtitle">ACADEMY</span></span></a><nav aria-label="Primary navigation"><ul class="nav-links"><li><a class="link" href="index.html">Home</a></li><li><a class="link active" href="my-courses.html">My Courses</a></li><li><a class="link" href="courses.html">Courses</a></li></ul></nav></div></header>
+    <main class="class-main" id="class-content" hidden><div class="class-shell"><div class="class-heading"><a href="my-courses.html">← My Courses</a><h1>All in One Graphic Design</h1><p>Course video lessons</p></div><div class="class-layout">
+        <section class="video-card">
+            <div class="video-frame">
+                <video controls controlsList="nodownload noremoteplayback" preload="metadata" playsinline poster="../Images/Courses/course-graphic-design.jpg" aria-label="Graphic design lesson">
+                    <!-- Add direct local or hosted MP4 video here, for example: <source src="../Videos/graphic-design/lesson-01.mp4" type="video/mp4"> -->
+                </video>
+            </div>
+            <div class="video-info"><span>Lesson 01</span><h2>Design Fundamentals</h2><p>Typography, color theory, layout এবং visual hierarchy-এর মূলনীতি শিখুন।</p></div>
+        </section>
+        <aside class="lesson-list"><h2>Course Lessons</h2><a class="active" href="#"><strong>01</strong><span>Design Fundamentals</span></a><a href="#"><strong>02</strong><span>Adobe Photoshop Tools</span></a><a href="#"><strong>03</strong><span>Adobe Illustrator</span></a><a href="#"><strong>04</strong><span>Social Media Creatives</span></a><a href="#"><strong>05</strong><span>Brand Identity Project</span></a></aside>
+    </div></div></main>
+    <script src="../JS/auth.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const enrolled = JSON.parse(localStorage.getItem("pureAcademyCourses") || "[]");
+            if (localStorage.getItem("pureAcademySession") !== "logged-in" || !enrolled.includes("graphic-design")) { window.location.href = "my-courses.html"; return; }
+            document.querySelector("#class-content").hidden = false;
+        });
+    </script>
+</body>
+</html>

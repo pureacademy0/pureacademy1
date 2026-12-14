@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PURE ACADEMY administrator dashboard">
+    <title>Admin Dashboard | PURE ACADEMY</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body data-admin-page="overview">
+    <main id="login-view" class="login-view">
+        <section class="login-card" aria-labelledby="login-title">
+            <a class="brand" href="../HTML/index.html" aria-label="PURE ACADEMY home">
+                <span class="brand-mark">P</span>
+                <span><strong>PURE</strong><small>ACADEMY</small></span>
+            </a>
+            <p class="eyebrow">SECURE ADMINISTRATION</p>
+            <h1 id="login-title">অ্যাডমিন লগইন</h1>
+            <p class="login-copy">আপনার অ্যাডমিন অ্যাকাউন্ট দিয়ে ড্যাশবোর্ডে প্রবেশ করুন।</p>
+            <form id="admin-login-form">
+                <label for="admin-username">ইউজারনেম</label>
+                <input id="admin-username" name="username" type="text" value="Ahasan" autocomplete="username" required>
+                <label for="admin-password">পাসওয়ার্ড</label>
+                <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+                <p id="login-message" class="message" role="alert" hidden></p>
+                <button class="primary-button login-submit" type="submit">নিরাপদে লগইন করুন <span aria-hidden="true">→</span></button>
+            </form>
+            <a class="back-link" href="../HTML/index.html">← ওয়েবসাইটে ফিরে যান</a>
+            <p class="security-note"><span aria-hidden="true">●</span> সুরক্ষিত অ্যাডমিন সেশন</p>
+        </section>
+    </main>
+
+    <div id="dashboard-view" class="dashboard" hidden>
+        <aside class="sidebar">
+            <a class="brand sidebar-brand" href="../HTML/index.html" aria-label="PURE ACADEMY home">
+                <span class="brand-mark">P</span>
+                <span><strong>PURE</strong><small>ACADEMY</small></span>
+            </a>
+            <p class="sidebar-label">WORKSPACE</p>
+            <a class="sidebar-link active" href="admin.html"><span class="nav-icon">▦</span> ড্যাশবোর্ড</a>
+            <a class="sidebar-link" href="students.html"><span class="nav-icon">♙</span> শিক্ষার্থী</a>
+            <a class="sidebar-link" href="payments.html"><span class="nav-icon">৳</span> পেমেন্ট যাচাই</a>
+            <a class="sidebar-link" href="courses.html"><span class="nav-icon">▶</span> Course Videos</a>
+            <div class="sidebar-bottom">
+                <div class="admin-profile"><span class="admin-avatar">A</span><span><strong>Admin</strong><small>Administrator</small></span></div>
+                <button id="admin-logout" class="logout-button" type="button"><span aria-hidden="true">↪</span> লগআউট</button>
+            </div>
+        </aside>
+
+        <section class="main-content" id="overview">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">PURE ACADEMY / ADMIN</p>
+                    <h1>অ্যাডমিন ড্যাশবোর্ড</h1>
+                </div>
+                <div class="topbar-actions">
+                    <span class="secure-badge"><span></span> নিরাপদ সেশন</span>
+                    <button id="refresh-data" class="icon-button" type="button" aria-label="Refresh dashboard" title="তথ্য রিফ্রেশ করুন">↻</button>
+                </div>
+            </header>
+
+            <div class="welcome-row">
+                <div><h2>স্বাগতম, Ahasan</h2><p>শিক্ষার্থী ও payment activity-এর সারসংক্ষেপ</p></div>
+                <div class="updated-label"><span class="live-pulse"></span> <span id="last-updated">তথ্য লোড হচ্ছে...</span></div>
+            </div>
+            <p id="dashboard-message" class="message dashboard-message" role="status" hidden></p>
+
+            <section class="stats-grid" aria-label="ড্যাশবোর্ড সারসংক্ষেপ">
+                <article class="stat-card">
+                    <div class="stat-top"><span>মোট শিক্ষার্থী</span><span class="stat-icon icon-blue">♙</span></div>
+                    <strong id="total-users">—</strong><small>সর্বমোট নিবন্ধিত অ্যাকাউন্ট</small>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-top"><span>এখন অনলাইনে</span><span class="stat-icon icon-green">◉</span></div>
+                    <strong id="online-users">—</strong><small>গত ৭৫ সেকেন্ডে সক্রিয়</small>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-top"><span>সক্রিয় অ্যাকাউন্ট</span><span class="stat-icon icon-violet">✓</span></div>
+                    <strong id="active-users">—</strong><small>লগইন করতে পারবে</small>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-top"><span>স্থগিত অ্যাকাউন্ট</span><span class="stat-icon icon-amber">Ⅱ</span></div>
+                    <strong id="suspended-users">—</strong><small>অ্যাডমিন দ্বারা নিয়ন্ত্রিত</small>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-top"><span>Pending payment</span><span class="stat-icon icon-amber">৳</span></div>
+                    <strong id="pending-payments">—</strong><small>যাচাইয়ের অপেক্ষায়</small>
+                </article>
+            </section>
+
+            <div class="dashboard-grid">
+                <section class="users-panel" aria-labelledby="recent-students-title">
+                    <div class="panel-heading">
+                        <div><h2 id="recent-students-title">সব শিক্ষার্থী</h2><p>Dashboard-এ সব শিক্ষার্থী; search ও বিস্তারিত আলাদা তালিকায়</p></div>
+                        <a class="panel-link" href="students.html">সব শিক্ষার্থী দেখুন →</a>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>শিক্ষার্থী</th><th>মোবাইল / ইমেইল</th><th>অবস্থা</th></tr></thead>
+                            <tbody id="recent-students-body"></tbody>
+                        </table>
+                        <div id="recent-students-empty" class="empty-state" hidden><strong>এখনো কোনো শিক্ষার্থী নেই</strong></div>
+                    </div>
+                </section>
+
+                <section class="users-panel" aria-labelledby="recent-payments-title">
+                    <div class="panel-heading">
+                        <div><h2 id="recent-payments-title">সব Payment activity</h2><p>সব submission ও review status এই dashboard-এও দেখা যাবে</p></div>
+                        <a class="panel-link" href="payments.html">সব payment দেখুন →</a>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>শিক্ষার্থী / Course</th><th>Transaction ID</th><th>অবস্থা</th></tr></thead>
+                            <tbody id="recent-payments-body"></tbody>
+                        </table>
+                        <div id="recent-payments-empty" class="empty-state" hidden><strong>এখনো কোনো payment জমা নেই</strong></div>
+                    </div>
+                </section>
+            </div>
+            <footer class="dashboard-footer">PURE ACADEMY <span>•</span> কেবল অনুমোদিত অ্যাডমিনের জন্য</footer>
+        </section>
+    </div>
+    <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Videos | PURE ACADEMY Admin</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body data-admin-page="courses">
+    <main id="login-view" class="login-view">
+        <section class="login-card" aria-labelledby="login-title">
+            <a class="brand" href="../HTML/index.html" aria-label="PURE ACADEMY home"><span class="brand-mark">P</span><span><strong>PURE</strong><small>ACADEMY</small></span></a>
+            <p class="eyebrow">SECURE ADMINISTRATION</p>
+            <h1 id="login-title">অ্যাডমিন লগইন</h1>
+            <p class="login-copy">Course video পরিচালনা করতে অ্যাডমিন অ্যাকাউন্ট দিয়ে প্রবেশ করুন।</p>
+            <form id="admin-login-form">
+                <label for="admin-username">ইউজারনেম</label>
+                <input id="admin-username" name="username" type="text" value="Ahasan" autocomplete="username" required>
+                <label for="admin-password">পাসওয়ার্ড</label>
+                <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+                <p id="login-message" class="message" role="alert" hidden></p>
+                <button class="primary-button login-submit" type="submit">নিরাপদে লগইন করুন <span aria-hidden="true">→</span></button>
+            </form>
+            <a class="back-link" href="../HTML/index.html">← ওয়েবসাইটে ফিরে যান</a>
+        </section>
+    </main>
+
+    <div id="dashboard-view" class="dashboard" hidden>
+        <aside class="sidebar">
+            <a class="brand sidebar-brand" href="../HTML/index.html"><span class="brand-mark">P</span><span><strong>PURE</strong><small>ACADEMY</small></span></a>
+            <p class="sidebar-label">WORKSPACE</p>
+            <a class="sidebar-link" href="admin.html"><span class="nav-icon">▦</span> ড্যাশবোর্ড</a>
+            <a class="sidebar-link" href="students.html"><span class="nav-icon">♙</span> শিক্ষার্থী</a>
+            <a class="sidebar-link" href="payments.html"><span class="nav-icon">৳</span> পেমেন্ট যাচাই</a>
+            <a class="sidebar-link active" href="courses.html"><span class="nav-icon">▶</span> Course Videos</a>
+            <div class="sidebar-bottom">
+                <div class="admin-profile"><span class="admin-avatar">A</span><span><strong>Admin</strong><small>Administrator</small></span></div>
+                <button id="admin-logout" class="logout-button" type="button"><span aria-hidden="true">↪</span> লগআউট</button>
+            </div>
+        </aside>
+
+        <section class="main-content">
+            <header class="topbar">
+                <div><p class="eyebrow">PURE ACADEMY / ADMIN</p><h1>Course Video Management</h1></div>
+                <div class="topbar-actions"><span class="secure-badge"><span></span> নিরাপদ সেশন</span><button id="refresh-data" class="icon-button" type="button" aria-label="Refresh courses">↻</button></div>
+            </header>
+            <div class="welcome-row">
+                <div><h2>প্রতি course-এ সর্বোচ্চ ২০টি video</h2><p>আপনি যে ভিডিও যোগ করবেন তা কেবল payment approved শিক্ষার্থী দেখবে।</p></div>
+            </div>
+            <p id="dashboard-message" class="message dashboard-message" role="status" hidden></p>
+            <section class="users-panel course-video-panel">
+                <div class="panel-heading">
+                    <div><h2>Course নির্বাচন করুন</h2><p>Video title ও সরাসরি mp4/video URL দিন</p></div>
+                    <select id="course-video-course" class="course-video-select" aria-label="Course">
+                        <option value="digital-marketing">AI Powered Digital Marketing Mastery</option>
+                        <option value="digital-marketing-spoken">Digital Marketing + Spoken English</option>
+                        <option value="graphic-design">All in One Graphic Design</option>
+                        <option value="web-development">Web Design & Development</option>
+                        <option value="ai-n8n">AI Automation Engineering with n8n</option>
+                    </select>
+                </div>
+                <div class="course-video-table-wrap">
+                    <table class="course-video-table">
+                        <thead><tr><th>Lesson</th><th>Course lesson name</th><th>ভিডিও file</th></tr></thead>
+                        <tbody id="course-video-body"></tbody>
+                    </table>
+                </div>
+                <div class="course-video-actions">
+                    <span id="course-video-count">0 / 20 video</span>
+                    <button id="course-video-save" class="primary-button" type="button">সব video save করুন</button>
+                </div>
+            </section>
+            <footer class="dashboard-footer">PURE ACADEMY <span>•</span> কেবল অনুমোদিত অ্যাডমিনের জন্য</footer>
+        </section>
+    </div>
+    <script src="admin.js"></script>
+</body>
+</html>

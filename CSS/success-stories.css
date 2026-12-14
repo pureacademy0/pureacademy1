@@ -1,0 +1,122 @@
+.story-empty {
+    min-height: 270px;
+    display: grid;
+    align-items: center;
+    background: #f8f9fb;
+}
+
+.story-empty__card {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 32px;
+    border: 1px solid #e8eaee;
+    border-radius: 18px;
+    background: #ffffff;
+    text-align: center;
+    transition: transform 500ms ease, box-shadow 500ms ease;
+}
+
+.story-empty__card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(16, 24, 40, 0.1);
+}
+
+.story-empty__icon {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 14px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff0f1;
+    color: #d3212c;
+    font-size: 24px;
+}
+
+.story-empty__card h2 {
+    margin: 0;
+    color: #172033;
+    font-size: 24px;
+}
+
+.story-empty__card p {
+    margin: 9px 0 20px;
+    color: #788291;
+    font-size: 14px;
+}
+
+.reviews-section {
+    padding: 42px 20px 58px;
+    background: #ffffff;
+    text-align: center;
+}
+
+.reviews-kicker {
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: #fff0f1;
+    color: #d3212c;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.reviews-section .page-section-title {
+    margin-top: 12px;
+}
+
+.reviews-intro {
+    margin: 8px 0 24px;
+    color: #788291;
+    font-size: 13px;
+}
+
+.review-placeholders {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.review-placeholders > div {
+    min-height: 112px;
+    padding: 20px;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 8px;
+    border: 1px solid #eef0f3;
+    border-radius: 14px;
+    background: #fafafa;
+    color: #a4acb7;
+    transition: transform 500ms ease, border-color 500ms ease, color 500ms ease;
+}
+
+.review-placeholders > div:hover {
+    transform: translateY(-3px);
+    border-color: #edb9bd;
+    color: #c91e29;
+}
+
+.review-placeholders span {
+    font-size: 21px;
+}
+
+.review-placeholders p {
+    margin: 0;
+    color: #737d8b;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .review-placeholders {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .story-empty__card,
+    .review-placeholders > div {
+        transition-duration: 0.01ms;
+    }
+}
